@@ -1,21 +1,9 @@
-import requests
-from bs4 import BeautifulSoup
+import sys
+from pathlib import Path
 
-url = "https://quotes.toscrape.com/"
+sys.path.insert(0, str(Path(__file__).parent / "src"))
 
-response = requests.get(url)
+from quote_scraper.cli import main  # noqa: E402
 
-if response.status_code == 200:
-    print("Página acessada com sucesso!")
-else:
-    print("Erro ao acessar a página")
-
-soup = BeautifulSoup(response.text, "html.parser")
-
-quotes = soup.find_all("span", class_="text")
-
-for quote in quotes:
-    print(quote.text)
-
-
-    
+if __name__ == "__main__":
+    raise SystemExit(main())
